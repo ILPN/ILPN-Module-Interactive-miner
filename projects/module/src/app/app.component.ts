@@ -6,6 +6,7 @@ import {
     DropFile,
     FD_LOG,
     FD_PETRI_NET,
+    ImplicitPlaceRemoverService,
     IncrementalMiner,
     IncrementalMinerFactoryService,
     LogToPartialOrderTransformerService,
@@ -59,6 +60,7 @@ export class AppComponent implements OnDestroy {
                 private _pnTransformer: PartialOrderToPetriNetTransformerService,
                 private _serialisationService: PetriNetSerialisationService,
                 private _regionMiner: PetriNetRegionSynthesisService,
+                private _implicitPlaceRemoverService: ImplicitPlaceRemoverService,
                 minerFactory: IncrementalMinerFactoryService) {
         this.model$ = new BehaviorSubject<PetriNet>(new PetriNet());
         this.displayedModel$ = new BehaviorSubject<PetriNet>(new PetriNet());
@@ -129,6 +131,7 @@ export class AppComponent implements OnDestroy {
     }
 
     private emitNext(model: PetriNet) {
+        model = this._implicitPlaceRemoverService.removeImplicitPlaces(model);
         this.model$.next(model);
         if (this._displayedIndex === -1) {
             this.displayedModel$.next(model);
