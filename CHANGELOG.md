@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 [//]: # (## Unreleased)
 
+## 2.1.1 - 2026-12-18
+### Fixed
+- Implicit places are removed from synthesis result before it is displayed
+
+[//]: # (TODO add missing version changelogs)
+[//]: # (## 2.1.0 - 2026-10-15)
+[//]: # (## 2.0.0 - 2023-12-19)
+
 ## 1.0.0 - 2022-10-11
 ### Added
 - Changelog was added to the project
